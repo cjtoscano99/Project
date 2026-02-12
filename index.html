@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kalshi Live Edge Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header>
+        <h1>Kalshi Live Edge Scanner</h1>
+        <p>
+          Auto-load live Kalshi markets, pull matching sportsbook odds, and compute edge + EV
+          without manual entry.
+        </p>
+      </header>
+
+      <section class="card controls">
+        <h2>Data Settings</h2>
+        <div class="grid three-col">
+          <label>
+            The Odds API Key
+            <input id="oddsApiKey" type="password" placeholder="Required for sportsbook averaging" />
+          </label>
+          <label>
+            Bankroll ($)
+            <input id="bankroll" type="number" min="1" value="1000" />
+          </label>
+          <label>
+            Risk Buffer (%)
+            <input id="riskBuffer" type="number" min="0" step="0.1" value="2" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="loadKalshi" type="button">Load Live Kalshi Events</button>
+          <button id="scanOdds" type="button">Scan + Average Sportsbook Odds</button>
+        </div>
+        <small id="statusText">Ready.</small>
+      </section>
+
+      <section class="card">
+        <h2>Live Event List</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Kalshi Market</th>
+                <th>Sport Key</th>
+                <th>Matchup</th>
+                <th>Kalshi YES Ask</th>
+                <th>Avg Book Implied %</th>
+                <th>Edge %</th>
+                <th>EV / $1</th>
+                <th>Stake ($)</th>
+                <th>Recommendation</th>
+              </tr>
+            </thead>
+            <tbody id="eventsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card summary" id="summary"></section>
+    </main>
+
+    <template id="rowTemplate">
+      <tr>
+        <td>
+          <div class="market-title"></div>
+          <div class="subtle meta"></div>
+        </td>
+        <td><input class="sport-key" type="text" /></td>
+        <td class="matchup">--</td>
+        <td class="kalshi-yes">--</td>
+        <td class="book-prob">--</td>
+        <td class="edge">--</td>
+        <td class="ev">--</td>
+        <td class="stake">--</td>
+        <td class="recommendation">--</td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
